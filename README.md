@@ -2,6 +2,10 @@
 
 **Which group of shoppers is stuck, what does it cost, and how would you prove a fix?**
 
+**Business problem:** A drop-off that affects one group of shoppers hides inside the overall conversion rate.
+
+**Method:** **Conversion funnel analysis** by segment, with significance tests to avoid false alarms and **A/B test sizing** to prove a fix.
+
 A personal project on generated data. It uses no employer's data or code.
 
 ![Ecommerce Funnel IQ: the decision page](docs/overview.png)
