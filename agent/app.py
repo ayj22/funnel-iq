@@ -15,7 +15,7 @@ from agent.common import DataError  # noqa: E402
 
 st.set_page_config(page_title=core.NAME, page_icon="🔻", layout="wide")
 ui.load_env()
-look.hero("Funnel IQ", "Find the group of shoppers that is stuck, then plan the test that proves the fix.")
+look.hero("Ecommerce Funnel IQ", "Find the group of shoppers that is stuck, then plan the test that proves the fix.")
 frame = ui.data(st.cache_data(core.generate))
 weeks = st.sidebar.number_input("Weeks the data covers", 1, 52, 4)
 try:

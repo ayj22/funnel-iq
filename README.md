@@ -1,10 +1,10 @@
-# Funnel IQ
+# Ecommerce Funnel IQ
 
 **Which group of shoppers is stuck, what does it cost, and how would you prove a fix?**
 
 A personal project on generated data. It uses no employer's data or code.
 
-![Funnel IQ: the decision page](docs/overview.png)
+![Ecommerce Funnel IQ: the decision page](docs/overview.png)
 
 ## Who it is for
 
@@ -28,7 +28,7 @@ flowchart LR
 4. **Where every segment stands** shows all gaps at once.
 5. Decide on the **Decide** tab.
 
-![Funnel IQ: the data behind it](docs/detail.png)
+![Ecommerce Funnel IQ: the data behind it](docs/detail.png)
 
 ## The decision page
 

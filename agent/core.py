@@ -9,7 +9,7 @@ import pandas as pd
 
 from agent.common import DataError, require
 
-NAME = "Funnel IQ"
+NAME = "Ecommerce Funnel IQ"
 STEPS = ("view", "cart", "checkout", "payment", "order")
 DIMENSIONS = {"device": ("mobile", "desktop"), "channel": ("email", "search", "social"),
               "fulfilment": ("ship", "pickup")}
