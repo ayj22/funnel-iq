@@ -11,7 +11,7 @@ def test_planted_friction_is_found():
 
 def test_clean_data_gives_no_findings():
     r = core.run(core.generate(7, friction=False))
-    assert not r["findings"] and r["item"] == "No test proposed"
+    assert not r["findings"]
 
 
 def test_unknown_values_are_refused():
@@ -32,12 +32,3 @@ class Fake:
 def test_brief_rejects_invented_figures():
     assert common.brief(Fake("Sales rose 999%"), ["Sales were 5"])["source"] == "template"
     assert common.brief(Fake("Sales were 5"), ["Sales were 5"])["source"] == "model"
-
-
-def test_a_decision_needs_a_name_and_a_reason_to_reject(tmp_path):
-    log = tmp_path / "log.jsonl"
-    for decision, who in (("approved", " "), ("rejected", "Sam")):
-        with pytest.raises(ValueError):
-            common.record("a", "item", decision, who, "", log)
-    common.record("a", "item", "approved", "Sam", "", log)
-    assert len(common.history("a", log)) == 1

@@ -4,7 +4,7 @@
 
 A personal project on generated data. It uses no employer's data or code.
 
-![Funnel IQ: main screen](docs/overview.png)
+![Funnel IQ: the decision page](docs/overview.png)
 
 ## Who it is for
 
@@ -17,7 +17,7 @@ flowchart LR
     N0["One row per session"] --> N1["Compare every segment and step"]
     N1["Compare every segment and step"] --> N2["Correct for many comparisons"]
     N2["Correct for many comparisons"] --> N3["Rank by orders lost"]
-    N3["Rank by orders lost"] --> N4["Experiment card and approval"]
+    N3["Rank by orders lost"] --> N4["Experiment card and decision"]
 ```
 
 ## Using the screen
@@ -26,9 +26,21 @@ flowchart LR
 2. The chart compares that segment with everyone else at every step.
 3. The **experiment card** gives the loss, the visitors needed per group and how long to run.
 4. **Where every segment stands** shows all gaps at once.
-5. Approve the test.
+5. Decide on the **Decide** tab.
 
-![Funnel IQ: more of the screen](docs/detail.png)
+![Funnel IQ: the data behind it](docs/detail.png)
+
+## The decision page
+
+One page answers what to do about a friction point. It shows:
+
+- the suggestion, its likely range, the strongest reason not to follow it, and what would change the answer
+- every choice against changing nothing, tried on the same 2,000 possible futures, including any choice a rule blocks and what that rule costs
+- each input with its source and strength. Move a slider, or enter a test result, and the page recalculates
+- which test is worth its cost before you commit
+- your decision, kept with its forecast, so you can enter the real result later and see how good the forecasts are
+
+The gap and the orders lost come from the sessions. Costs and other inputs marked **Weak** are starting assumptions in `decision.py`. Replace them with yours before using a result.
 
 ## Results
 
@@ -84,7 +96,9 @@ Upload a CSV in the sidebar.
 |---|---|
 | `agent/core.py` | The method, the data generator and the evaluation |
 | `agent/app.py` | The screen |
-| `agent/common.py` | Data checks, decision log, brief and its number check |
+| `agent/decision.py` | The choices, inputs, rules and assumed costs of this decision |
+| `agent/decide.py`, `agent/board.py` | The decision engine and the page that draws it |
+| `agent/common.py` | Data checks, brief and its number check |
 | `agent/llm.py` | OpenAI API client |
 | `tests/` | Method, input and app tests |
 
@@ -94,4 +108,5 @@ Upload a CSV in the sidebar.
 - Three fixed dimensions, and order value fixed at $90.
 - A gap shows where to look, not why.
 - The written brief is checked so that every number appears in the computed facts. The check cannot tell whether a correct number sits in the right sentence.
-- The decision log is a local file with no sign-in. Nothing is sent to any other system.
+- Decisions are kept in a local file with no sign-in. On the hosted copy they stay in your own visit. Nothing is sent to any other system.
+- A forecast is only as good as its weakest input. The decision page shows which one that is.

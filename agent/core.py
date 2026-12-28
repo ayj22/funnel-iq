@@ -99,15 +99,16 @@ def run(frame: pd.DataFrame, weeks: float = 4, min_gap: float = 0.08) -> dict:
                 lost = n1 * (p0 - p1) * onward
                 # strongest evidence first: ranking by orders lost ties a narrow segment with the broader ones containing it
                 if best is None or z > best[0]:
-                    best = (z, lost, step, segment, mask, p1, p0, n1)
+                    best = (z, lost, step, segment, mask, p1, p0, n1, n0, float(onward))
         if best is None:
             break
-        _, lost, step, segment, mask, p1, p0, n1 = best
+        _, lost, step, segment, mask, p1, p0, n1, n0, onward = best
         used[step] |= mask
         per_group = _sample_size(p1, p1 + (p0 - p1) / 2)
         findings.append({"segment": ", ".join(f"{k}={v}" for k, v in segment.items()),
                          "step": f"{STEPS[step]} to {STEPS[step + 1]}", "step_index": step, "filters": segment,
-                         "pass_rate": p1, "others": p0, "lost_revenue_per_week": lost * ORDER_VALUE / weeks,
+                         "pass_rate": p1, "others": p0, "visitors": n1, "other_visitors": n0, "onward": onward,
+                         "lost_revenue_per_week": lost * ORDER_VALUE / weeks,
                          "test_visitors_per_group": per_group,
                          "test_weeks": max(2, math.ceil(2 * per_group / (n1 / weeks)))})  # never under two full weeks
     findings.sort(key=lambda x: -x["lost_revenue_per_week"])
@@ -115,8 +116,7 @@ def run(frame: pd.DataFrame, weeks: float = 4, min_gap: float = 0.08) -> dict:
     facts = [f"{len(findings)} friction points in {len(f):,} sessions"]
     facts += [f"{x['segment']} at {x['step']}: {x['pass_rate']:.0%} continue against {x['others']:.0%} of others, about "
               f"${x['lost_revenue_per_week']:,.0f} of orders a week; test needs {x['test_weeks']} weeks" for x in findings]
-    item = (f"Test a fix for {findings[0]['segment']} at {findings[0]['step']}" if findings else "No test proposed")
-    return {"table": table, "findings": findings, "facts": facts, "item": item}
+    return {"table": table, "findings": findings, "facts": facts}
 
 
 def _matches(finding: dict, truth) -> bool:
